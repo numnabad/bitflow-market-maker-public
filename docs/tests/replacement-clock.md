@@ -25,3 +25,5 @@ Run `npm ci`, then `npm test -- test/replacementClock.test.ts --reporter=verbose
 | `a447820d9a484768650f65116fc4d59f0912b7a5` (main) | 13 passed |
 
 The common pre-fix failure isolates timestamp refresh. The race, status-recovery and fee-cap assertions also protect existing behavior. Node 26.13.0 on Windows passed typecheck and build. The full suite passed 241 of 243 tests. The same two existing POSIX permission assertions in `test/console.test.ts` failed with the new suite excluded (228 of 230 passed). Windows returned 0666 where those tests require 0600. [Runner output](replacement-clock-output.txt)
+
+The fork also runs the repository's [Ubuntu / Node 20 workflow](https://github.com/numnabad/bitflow-market-maker-public/pull/1/checks) on this branch.
