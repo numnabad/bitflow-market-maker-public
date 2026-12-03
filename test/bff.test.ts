@@ -311,6 +311,37 @@ describe('a wallet with no position yet', () => {
     statusText: 'Service Unavailable',
     json: async () => ({ errorCode: 'NODE_POSITION_NOT_REGISTERED' }),
   };
+  // A temporary 503 need not carry a BFF error code.
+  const unavailable = { ...notRegistered, json: async () => ({}) };
+
+  it('uses the inventory when the diagnostic reread after a 503 recovers', async () => {
+    CONFIG.BFF_API_VERSION = 'v2';
+    const fetch = vi.fn()
+      .mockResolvedValueOnce(unavailable)
+      .mockResolvedValueOnce(ok(fixtures.v2.currentBins));
+    vi.stubGlobal('fetch', fetch);
+
+    const bins = await fetchUserBins(POOL, SIGNER);
+    const expected = fixtures.v2.currentBins.bins;
+    expect(bins.map((b) => [b.bin_id, b.userShares])).toEqual(expected.map((b) => [b.binIdUnsigned, b.userShares]));
+    expect(fetch).toHaveBeenCalledTimes(2);
+  });
+
+  it('checks tip freshness on a recovered inventory response', async () => {
+    CONFIG.BFF_API_VERSION = 'v2';
+    vi.stubGlobal('fetch', vi.fn()
+      .mockResolvedValueOnce(unavailable)
+      .mockResolvedValueOnce(ok({ ...fixtures.v2.currentBins, tipLag: CONFIG.BFF_MAX_TIP_LAG + 1 })));
+    await expect(fetchUserBins(POOL, SIGNER)).rejects.toThrow(/inventory snapshot stale/);
+  });
+
+  it('reports the new HTTP status when the inventory reread is rate limited', async () => {
+    CONFIG.BFF_API_VERSION = 'v2';
+    vi.stubGlobal('fetch', vi.fn()
+      .mockResolvedValueOnce(unavailable)
+      .mockResolvedValueOnce({ ok: false, status: 429, statusText: 'Too Many Requests', json: async () => ({}) }));
+    await expect(fetchUserBins(POOL, SIGNER)).rejects.toThrow(/429 Too Many Requests/);
+  });
 
   const nonces = { possible_next_nonce: 1, last_executed_tx_nonce: 0, last_mempool_tx_nonce: null };
   const history = (functions: string[], sender = SIGNER) => ({
