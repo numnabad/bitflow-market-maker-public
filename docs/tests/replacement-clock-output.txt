@@ -1,0 +1,246 @@
+=== pre-fix @ ea8e6895fa8d88f4e21ea78dc51cdebbc79e66ee ===
+$ npm test -- test/replacementClock.test.ts --reporter=verbose
+> bitflow-market-maker-public@0.1.0 test
+> vitest run test/replacementClock.test.ts --reporter=verbose
+
+
+ RUN  v4.1.12 <checkout>
+
+ × test/replacementClock.test.ts > replacement call lifetime on simulated wall and chain clocks > add can confirm on the third replacement after crossing midnight 34ms
+   → deadline at each individual SDK invocation: expected 1796169610 to be 1796169619 // Object.is equality
+ × test/replacementClock.test.ts > replacement call lifetime on simulated wall and chain clocks > swap can confirm on the third replacement after crossing midnight 6ms
+   → deadline at each individual SDK invocation: expected 1796169610 to be 1796169619 // Object.is equality
+ × test/replacementClock.test.ts > replacement call lifetime on simulated wall and chain clocks > withdraw-one can confirm on the third replacement after crossing midnight 6ms
+   → deadline at each individual SDK invocation: expected 1796169610 to be 1796169619 // Object.is equality
+ × test/replacementClock.test.ts > replacement call lifetime on simulated wall and chain clocks > withdraw-many can confirm on the third replacement after crossing midnight 28ms
+   → deadline at each individual SDK invocation: expected 1796169610 to be 1796169619 // Object.is equality
+ × test/replacementClock.test.ts > replacement call lifetime on simulated wall and chain clocks > withdraw-one inclusion boundary > same inclusion delay; chain offset -2 s yields 'success' 4ms
+   → deadline at each individual SDK invocation: expected 1796169601 to be 1796169608 // Object.is equality
+ × test/replacementClock.test.ts > replacement call lifetime on simulated wall and chain clocks > withdraw-one inclusion boundary > same inclusion delay; chain offset +0 s yields 'success' 5ms
+   → deadline at each individual SDK invocation: expected 1796169601 to be 1796169608 // Object.is equality
+ × test/replacementClock.test.ts > replacement call lifetime on simulated wall and chain clocks > withdraw-one inclusion boundary > same inclusion delay; chain offset 1 s yields 'abort_by_response' 4ms
+   → deadline at each individual SDK invocation: expected 1796169601 to be 1796169608 // Object.is equality
+ × test/replacementClock.test.ts > replacement call lifetime on simulated wall and chain clocks > withdraw-many inclusion boundary > same inclusion delay; chain offset -2 s yields 'success' 24ms
+   → deadline at each individual SDK invocation: expected 1796169601 to be 1796169608 // Object.is equality
+ × test/replacementClock.test.ts > replacement call lifetime on simulated wall and chain clocks > withdraw-many inclusion boundary > same inclusion delay; chain offset +0 s yields 'success' 22ms
+   → deadline at each individual SDK invocation: expected 1796169601 to be 1796169608 // Object.is equality
+ × test/replacementClock.test.ts > replacement call lifetime on simulated wall and chain clocks > withdraw-many inclusion boundary > same inclusion delay; chain offset 1 s yields 'abort_by_response' 24ms
+   → deadline at each individual SDK invocation: expected 1796169601 to be 1796169608 // Object.is equality
+ × test/replacementClock.test.ts > replacement call lifetime on simulated wall and chain clocks > returns the original when its confirmation arrives during a rejected replacement 4ms
+   → deadline at each individual SDK invocation: expected 1796169610 to be 1796169619 // Object.is equality
+ × test/replacementClock.test.ts > replacement call lifetime on simulated wall and chain clocks > recovers after one unavailable status read and stops on the confirmed replacement 4ms
+   → deadline at each individual SDK invocation: expected 1796169610 to be 1796169619 // Object.is equality
+ × test/replacementClock.test.ts > replacement call lifetime on simulated wall and chain clocks > stops at a non-round fee ceiling with bump budget still available 16ms
+   → deadline at each individual SDK invocation: expected 1796169610 to be 1796169619 // Object.is equality
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 13 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/replacementClock.test.ts > replacement call lifetime on simulated wall and chain clocks > add can confirm on the third replacement after crossing midnight
+ FAIL  test/replacementClock.test.ts > replacement call lifetime on simulated wall and chain clocks > swap can confirm on the third replacement after crossing midnight
+ FAIL  test/replacementClock.test.ts > replacement call lifetime on simulated wall and chain clocks > withdraw-one can confirm on the third replacement after crossing midnight
+ FAIL  test/replacementClock.test.ts > replacement call lifetime on simulated wall and chain clocks > withdraw-many can confirm on the third replacement after crossing midnight
+AssertionError: deadline at each individual SDK invocation: expected 1796169610 to be 1796169619 // Object.is equality
+
+- Expected
++ Received
+
+- 1796169619
++ 1796169610
+
+ ❯ run test/replacementClock.test.ts:136:8
+    134|     const input = attempt.input;
+    135|     expect(attempt.deadline, 'deadline at each individual SDK invocati…
+    136|       .toBe(Math.floor(attempt.at / 1000) + CONFIG.TX_DEADLINE_SECONDS…
+       |        ^
+    137|     expect(input.functionArgs.slice(0, -1)).toEqual(originalArgs.slice…
+    138|     expect(input.postConditions).toEqual(originalConditions);
+ ❯ test/replacementClock.test.ts:162:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/13]⎯
+
+ FAIL  test/replacementClock.test.ts > replacement call lifetime on simulated wall and chain clocks > withdraw-one inclusion boundary > same inclusion delay; chain offset -2 s yields 'success'
+ FAIL  test/replacementClock.test.ts > replacement call lifetime on simulated wall and chain clocks > withdraw-one inclusion boundary > same inclusion delay; chain offset +0 s yields 'success'
+ FAIL  test/replacementClock.test.ts > replacement call lifetime on simulated wall and chain clocks > withdraw-one inclusion boundary > same inclusion delay; chain offset 1 s yields 'abort_by_response'
+ FAIL  test/replacementClock.test.ts > replacement call lifetime on simulated wall and chain clocks > withdraw-many inclusion boundary > same inclusion delay; chain offset -2 s yields 'success'
+ FAIL  test/replacementClock.test.ts > replacement call lifetime on simulated wall and chain clocks > withdraw-many inclusion boundary > same inclusion delay; chain offset +0 s yields 'success'
+ FAIL  test/replacementClock.test.ts > replacement call lifetime on simulated wall and chain clocks > withdraw-many inclusion boundary > same inclusion delay; chain offset 1 s yields 'abort_by_response'
+AssertionError: deadline at each individual SDK invocation: expected 1796169601 to be 1796169608 // Object.is equality
+
+- Expected
++ Received
+
+- 1796169608
++ 1796169601
+
+ ❯ run test/replacementClock.test.ts:136:8
+    134|     const input = attempt.input;
+    135|     expect(attempt.deadline, 'deadline at each individual SDK invocati…
+    136|       .toBe(Math.floor(attempt.at / 1000) + CONFIG.TX_DEADLINE_SECONDS…
+       |        ^
+    137|     expect(input.functionArgs.slice(0, -1)).toEqual(originalArgs.slice…
+    138|     expect(input.postConditions).toEqual(originalConditions);
+ ❯ test/replacementClock.test.ts:181:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/13]⎯
+
+ FAIL  test/replacementClock.test.ts > replacement call lifetime on simulated wall and chain clocks > returns the original when its confirmation arrives during a rejected replacement
+AssertionError: deadline at each individual SDK invocation: expected 1796169610 to be 1796169619 // Object.is equality
+
+- Expected
++ Received
+
+- 1796169619
++ 1796169610
+
+ ❯ run test/replacementClock.test.ts:136:8
+    134|     const input = attempt.input;
+    135|     expect(attempt.deadline, 'deadline at each individual SDK invocati…
+    136|       .toBe(Math.floor(attempt.at / 1000) + CONFIG.TX_DEADLINE_SECONDS…
+       |        ^
+    137|     expect(input.functionArgs.slice(0, -1)).toEqual(originalArgs.slice…
+    138|     expect(input.postConditions).toEqual(originalConditions);
+ ❯ test/replacementClock.test.ts:193:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/13]⎯
+
+ FAIL  test/replacementClock.test.ts > replacement call lifetime on simulated wall and chain clocks > recovers after one unavailable status read and stops on the confirmed replacement
+AssertionError: deadline at each individual SDK invocation: expected 1796169610 to be 1796169619 // Object.is equality
+
+- Expected
++ Received
+
+- 1796169619
++ 1796169610
+
+ ❯ run test/replacementClock.test.ts:136:8
+    134|     const input = attempt.input;
+    135|     expect(attempt.deadline, 'deadline at each individual SDK invocati…
+    136|       .toBe(Math.floor(attempt.at / 1000) + CONFIG.TX_DEADLINE_SECONDS…
+       |        ^
+    137|     expect(input.functionArgs.slice(0, -1)).toEqual(originalArgs.slice…
+    138|     expect(input.postConditions).toEqual(originalConditions);
+ ❯ test/replacementClock.test.ts:207:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/13]⎯
+
+ FAIL  test/replacementClock.test.ts > replacement call lifetime on simulated wall and chain clocks > stops at a non-round fee ceiling with bump budget still available
+AssertionError: deadline at each individual SDK invocation: expected 1796169610 to be 1796169619 // Object.is equality
+
+- Expected
++ Received
+
+- 1796169619
++ 1796169610
+
+ ❯ run test/replacementClock.test.ts:136:8
+    134|     const input = attempt.input;
+    135|     expect(attempt.deadline, 'deadline at each individual SDK invocati…
+    136|       .toBe(Math.floor(attempt.at / 1000) + CONFIG.TX_DEADLINE_SECONDS…
+       |        ^
+    137|     expect(input.functionArgs.slice(0, -1)).toEqual(originalArgs.slice…
+    138|     expect(input.postConditions).toEqual(originalConditions);
+ ❯ test/replacementClock.test.ts:213:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/13]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  13 failed (13)
+   Start at  08:07:05
+   Duration  1.75s (transform 396ms, setup 0ms, import 1.07s, tests 184ms, environment 0ms)
+Exit code 1
+
+=== fix @ 49d52760286fdbe1725341ee55279c40aab4f696 ===
+$ npm test -- test/replacementClock.test.ts --reporter=verbose
+> bitflow-market-maker-public@0.1.0 test
+> vitest run test/replacementClock.test.ts --reporter=verbose
+
+
+ RUN  v4.1.12 <checkout>
+
+ ✓ test/replacementClock.test.ts > replacement call lifetime on simulated wall and chain clocks > add can confirm on the third replacement after crossing midnight 33ms
+ ✓ test/replacementClock.test.ts > replacement call lifetime on simulated wall and chain clocks > swap can confirm on the third replacement after crossing midnight 7ms
+ ✓ test/replacementClock.test.ts > replacement call lifetime on simulated wall and chain clocks > withdraw-one can confirm on the third replacement after crossing midnight 6ms
+ ✓ test/replacementClock.test.ts > replacement call lifetime on simulated wall and chain clocks > withdraw-many can confirm on the third replacement after crossing midnight 33ms
+ ✓ test/replacementClock.test.ts > replacement call lifetime on simulated wall and chain clocks > withdraw-one inclusion boundary > same inclusion delay; chain offset -2 s yields 'success' 9ms
+ ✓ test/replacementClock.test.ts > replacement call lifetime on simulated wall and chain clocks > withdraw-one inclusion boundary > same inclusion delay; chain offset +0 s yields 'success' 5ms
+ ✓ test/replacementClock.test.ts > replacement call lifetime on simulated wall and chain clocks > withdraw-one inclusion boundary > same inclusion delay; chain offset 1 s yields 'abort_by_response' 7ms
+ ✓ test/replacementClock.test.ts > replacement call lifetime on simulated wall and chain clocks > withdraw-many inclusion boundary > same inclusion delay; chain offset -2 s yields 'success' 34ms
+ ✓ test/replacementClock.test.ts > replacement call lifetime on simulated wall and chain clocks > withdraw-many inclusion boundary > same inclusion delay; chain offset +0 s yields 'success' 29ms
+ ✓ test/replacementClock.test.ts > replacement call lifetime on simulated wall and chain clocks > withdraw-many inclusion boundary > same inclusion delay; chain offset 1 s yields 'abort_by_response' 30ms
+ ✓ test/replacementClock.test.ts > replacement call lifetime on simulated wall and chain clocks > returns the original when its confirmation arrives during a rejected replacement 3ms
+ ✓ test/replacementClock.test.ts > replacement call lifetime on simulated wall and chain clocks > recovers after one unavailable status read and stops on the confirmed replacement 5ms
+ ✓ test/replacementClock.test.ts > replacement call lifetime on simulated wall and chain clocks > stops at a non-round fee ceiling with bump budget still available 21ms
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  08:07:05
+   Duration  1.75s (transform 404ms, setup 0ms, import 1.05s, tests 226ms, environment 0ms)
+Exit code 0
+
+=== main, focused @ a447820d9a484768650f65116fc4d59f0912b7a5 ===
+$ npm test -- test/replacementClock.test.ts --reporter=verbose
+> bitflow-market-maker-public@0.1.0 test
+> vitest run test/replacementClock.test.ts --reporter=verbose
+
+
+ RUN  v4.1.12 <checkout>
+
+ ✓ test/replacementClock.test.ts > replacement call lifetime on simulated wall and chain clocks > add can confirm on the third replacement after crossing midnight 33ms
+ ✓ test/replacementClock.test.ts > replacement call lifetime on simulated wall and chain clocks > swap can confirm on the third replacement after crossing midnight 9ms
+ ✓ test/replacementClock.test.ts > replacement call lifetime on simulated wall and chain clocks > withdraw-one can confirm on the third replacement after crossing midnight 8ms
+ ✓ test/replacementClock.test.ts > replacement call lifetime on simulated wall and chain clocks > withdraw-many can confirm on the third replacement after crossing midnight 44ms
+ ✓ test/replacementClock.test.ts > replacement call lifetime on simulated wall and chain clocks > withdraw-one inclusion boundary > same inclusion delay; chain offset -2 s yields 'success' 10ms
+ ✓ test/replacementClock.test.ts > replacement call lifetime on simulated wall and chain clocks > withdraw-one inclusion boundary > same inclusion delay; chain offset +0 s yields 'success' 5ms
+ ✓ test/replacementClock.test.ts > replacement call lifetime on simulated wall and chain clocks > withdraw-one inclusion boundary > same inclusion delay; chain offset 1 s yields 'abort_by_response' 8ms
+ ✓ test/replacementClock.test.ts > replacement call lifetime on simulated wall and chain clocks > withdraw-many inclusion boundary > same inclusion delay; chain offset -2 s yields 'success' 35ms
+ ✓ test/replacementClock.test.ts > replacement call lifetime on simulated wall and chain clocks > withdraw-many inclusion boundary > same inclusion delay; chain offset +0 s yields 'success' 29ms
+ ✓ test/replacementClock.test.ts > replacement call lifetime on simulated wall and chain clocks > withdraw-many inclusion boundary > same inclusion delay; chain offset 1 s yields 'abort_by_response' 31ms
+ ✓ test/replacementClock.test.ts > replacement call lifetime on simulated wall and chain clocks > returns the original when its confirmation arrives during a rejected replacement 4ms
+ ✓ test/replacementClock.test.ts > replacement call lifetime on simulated wall and chain clocks > recovers after one unavailable status read and stops on the confirmed replacement 3ms
+ ✓ test/replacementClock.test.ts > replacement call lifetime on simulated wall and chain clocks > stops at a non-round fee ceiling with bump budget still available 19ms
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  08:07:05
+   Duration  1.86s (transform 441ms, setup 0ms, import 1.12s, tests 243ms, environment 0ms)
+Exit code 0
+
+=== main, all tests (Windows) @ a447820d9a484768650f65116fc4d59f0912b7a5 ===
+$ npm test
+❯ test/console.test.ts (53 tests | 2 failed) 5845ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected 438 to be 384 // Object.is equality
+ ❯ test/console.test.ts:771:60
+AssertionError: expected 438 to be 384 // Object.is equality
+ ❯ test/console.test.ts:819:41
+ Test Files  1 failed | 18 passed (19)
+      Tests  2 failed | 241 passed (243)
+   Duration  14.16s (transform 21.11s, setup 0ms, import 76.29s, tests 9.06s, environment 5ms)
+Exit code 1
+
+=== upstream suite, change excluded (Windows) @ a447820d9a484768650f65116fc4d59f0912b7a5 ===
+$ npm test -- --exclude test/replacementClock.test.ts
+❯ test/console.test.ts (53 tests | 2 failed) 5731ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected 438 to be 384 // Object.is equality
+ ❯ test/console.test.ts:771:60
+AssertionError: expected 438 to be 384 // Object.is equality
+ ❯ test/console.test.ts:819:41
+ Test Files  1 failed | 17 passed (18)
+      Tests  2 failed | 228 passed (230)
+   Duration  14.35s (transform 30.08s, setup 0ms, import 84.48s, tests 7.62s, environment 4ms)
+Exit code 1
+
+=== main, typecheck @ a447820d9a484768650f65116fc4d59f0912b7a5 ===
+$ npm run typecheck
+> bitflow-market-maker-public@0.1.0 typecheck
+> tsc --noEmit
+Exit code 0
+
+=== main, build @ a447820d9a484768650f65116fc4d59f0912b7a5 ===
+$ npm run build
+> bitflow-market-maker-public@0.1.0 build
+> tsc
+Exit code 0
+
