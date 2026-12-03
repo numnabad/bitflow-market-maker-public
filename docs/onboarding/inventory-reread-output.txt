@@ -1,0 +1,113 @@
+UTC timestamps and monotonic process times. Selected process output.
+ANSI formatting removed and absolute checkout paths shortened.
+
+2026-12-03T23:13:45.714+00:00 | repeat-clone | elapsed 1.636s | exit 0
+
+2026-12-03T23:13:47.490+00:00 | repeat-install | elapsed 21.424s | exit 0
+added 124 packages in 20s
+npm warn install-scripts 2 packages have install scripts not yet covered by allowScripts:
+
+2026-12-03T23:14:08.915+00:00 | copied both unmodified examples | complete 2026-12-03T23:14:08.960+00:00
+
+2026-12-03T23:14:08.961+00:00 | repeat-sbtc | elapsed 4.833s | exit 0
+> tsx src/index.ts --once --pool sbtc
+[23:14:11.685] INFO: [index] starting environment="dev" mode="dry_run" pool="SM1FKXGNZJWSTWDWXQZJNF7B5TV5ZB235JTCXYXKD.dlmm-pool-sbtc-usdcx-v-1-bps-10" strategy="sbtc-usdcx-curve" profile="sbtc" env_file="<checkout>/.env.sbtc" signer="unset"
+[23:14:12.331] INFO: [index] BFF reachable url="https://bff.bitflowapis.finance/api"
+[23:14:12.887] INFO: [mm] tick_start id=1 mode="dry_run" pool="SM1FKXGNZJWSTWDWXQZJNF7B5TV5ZB235JTCXYXKD.dlmm-pool-sbtc-usdcx-v-1-bps-10"
+[23:14:13.446] INFO: [mm] active_bin id=291 bin_step=10 usdcx-token=1927.768387 sbtc-token=0.00015318 active_bin_price=537.154941
+[23:14:13.451] INFO: [plan] step 1/1 add_shaped_liquidity offsets=[-6,-5,-4,-3,-2,-1,0,1,2,3,4,5,6] size_fraction=0.45 bid_fraction=1.5 estimated=true -- deploy 13-bin curve (half_width=6 decay=0.6 size=0.45 bid_frac=1.50) centered on active bin 291
+[23:14:13.451] INFO: [mm] dry_run: plan logged, no transactions sent
+[23:14:13.451] INFO: [mm] tick_end id=1 decision="rebalance" duration="0.56s"
+
+2026-12-03T23:14:13.796+00:00 | repeat-stx | elapsed 4.583s | exit 0
+> tsx src/index.ts --once --pool stx
+[23:14:16.327] INFO: [index] starting environment="dev" mode="dry_run" pool="SM1FKXGNZJWSTWDWXQZJNF7B5TV5ZB235JTCXYXKD.dlmm-pool-stx-usdcx-v-1-bps-10" strategy="stx-usdcx-curve" profile="stx" env_file="<checkout>/.env.stx" signer="unset"
+[23:14:16.968] INFO: [index] BFF reachable url="https://bff.bitflowapis.finance/api"
+[23:14:17.523] INFO: [mm] tick_start id=1 mode="dry_run" pool="SM1FKXGNZJWSTWDWXQZJNF7B5TV5ZB235JTCXYXKD.dlmm-pool-stx-usdcx-v-1-bps-10"
+[23:14:18.087] INFO: [mm] active_bin id=389 bin_step=10 usdcx-token=2805.025876 stx=88.682477 active_bin_price=0.245764
+[23:14:18.093] INFO: [plan] step 1/1 add_shaped_liquidity offsets=[-13,-12,-11,-10,-9,-8,-7,-6,-5,-4,-3,-2,-1,0,1,2,3,4,5,6,7,8,9,10,11,12,13] size_fraction=0.35 bid_fraction=1.5 estimated=true -- deploy 27-bin curve (half_width=13 decay=0.6 size=0.35 bid_frac=1.50) centered on active bin 389
+[23:14:18.093] INFO: [mm] dry_run: plan logged, no transactions sent
+[23:14:18.093] INFO: [mm] tick_end id=1 decision="rebalance" duration="0.57s"
+
+2026-12-03T23:14:18.382+00:00
+
+2026-12-03T23:01:41+00:00 | first-sbtc | elapsed 14.99s | exit 0
+> tsx src/index.ts --once --pool sbtc
+[23:01:45.664] INFO: [index] starting environment="dev" mode="dry_run" pool="SM1FKXGNZJWSTWDWXQZJNF7B5TV5ZB235JTCXYXKD.dlmm-pool-sbtc-usdcx-v-1-bps-10" strategy="sbtc-usdcx-curve" profile="sbtc" env_file="<checkout>/.env.sbtc" signer="SPTPDFSMK3HNFS0KK4BTJW28JFPWZS4EZ683CHCM"
+[23:01:46.546] INFO: [index] BFF reachable url="https://bff.bitflowapis.finance/api"
+[23:01:47.122] INFO: [mm] tick_start id=1 mode="dry_run" pool="SM1FKXGNZJWSTWDWXQZJNF7B5TV5ZB235JTCXYXKD.dlmm-pool-sbtc-usdcx-v-1-bps-10"
+[23:01:55.481] WARN: [mm] GUARDRAIL api_error count=1/5 reason="snapshot_fetch_failed: 503  (https://bff.bitflowapis.finance/api/app/v2/users/SPTPDFSMK3HNFS0KK4BTJW28JFPWZS4EZ683CHCM/positions/SM1FKXGNZJWSTWDWXQZJNF7B5TV5ZB235JTCXYXKD.dlmm-pool-sbtc-usdcx-v-1-bps-10/current-bins) code="NODE_POSITION_SELECTION_MOVED""
+[23:01:55.482] INFO: [mm] tick_end id=1 decision="frozen" duration="8.36s"
+
+2026-12-03T23:01:56+00:00 | first-stx | elapsed 12.09s | exit 0
+> tsx src/index.ts --once --pool stx
+[23:01:58.092] INFO: [index] starting environment="dev" mode="dry_run" pool="SM1FKXGNZJWSTWDWXQZJNF7B5TV5ZB235JTCXYXKD.dlmm-pool-stx-usdcx-v-1-bps-10" strategy="stx-usdcx-curve" profile="stx" env_file="<checkout>/.env.stx" signer="SPTPDFSMK3HNFS0KK4BTJW28JFPWZS4EZ683CHCM"
+[23:01:58.704] INFO: [index] BFF reachable url="https://bff.bitflowapis.finance/api"
+[23:01:59.247] INFO: [mm] tick_start id=1 mode="dry_run" pool="SM1FKXGNZJWSTWDWXQZJNF7B5TV5ZB235JTCXYXKD.dlmm-pool-stx-usdcx-v-1-bps-10"
+[23:02:07.619] WARN: [mm] GUARDRAIL api_error count=1/5 reason="snapshot_fetch_failed: 503  (https://bff.bitflowapis.finance/api/app/v2/users/SPTPDFSMK3HNFS0KK4BTJW28JFPWZS4EZ683CHCM/positions/SM1FKXGNZJWSTWDWXQZJNF7B5TV5ZB235JTCXYXKD.dlmm-pool-stx-usdcx-v-1-bps-10/current-bins) code="NODE_POSITION_SELECTION_MOVED""
+[23:02:07.619] INFO: [mm] tick_end id=1 decision="frozen" duration="8.37s"
+
+2026-12-03T23:10:35+00:00 | blank-sbtc | elapsed 4.15s | exit 0
+> tsx src/index.ts --once --pool sbtc
+[23:10:37.376] INFO: [index] starting environment="dev" mode="dry_run" pool="SM1FKXGNZJWSTWDWXQZJNF7B5TV5ZB235JTCXYXKD.dlmm-pool-sbtc-usdcx-v-1-bps-10" strategy="sbtc-usdcx-curve" profile="sbtc" env_file="<checkout>/.env.sbtc" signer="unset"
+[23:10:38.142] INFO: [index] BFF reachable url="https://bff.bitflowapis.finance/api"
+[23:10:38.700] INFO: [mm] tick_start id=1 mode="dry_run" pool="SM1FKXGNZJWSTWDWXQZJNF7B5TV5ZB235JTCXYXKD.dlmm-pool-sbtc-usdcx-v-1-bps-10"
+[23:10:39.085] INFO: [mm] active_bin id=291 bin_step=10 usdcx-token=1927.768387 sbtc-token=0.00015318 active_bin_price=537.154941
+[23:10:39.087] INFO: [plan] step 1/1 add_shaped_liquidity offsets=[-6,-5,-4,-3,-2,-1,0,1,2,3,4,5,6] size_fraction=0.45 bid_fraction=1.5 estimated=true -- deploy 13-bin curve (half_width=6 decay=0.6 size=0.45 bid_frac=1.50) centered on active bin 291
+[23:10:39.087] INFO: [mm] dry_run: plan logged, no transactions sent
+[23:10:39.087] INFO: [mm] tick_end id=1 decision="rebalance" duration="0.39s"
+
+2026-12-03T23:10:39+00:00 | blank-stx | elapsed 4.04s | exit 0
+> tsx src/index.ts --once --pool stx
+[23:10:41.669] INFO: [index] starting environment="dev" mode="dry_run" pool="SM1FKXGNZJWSTWDWXQZJNF7B5TV5ZB235JTCXYXKD.dlmm-pool-stx-usdcx-v-1-bps-10" strategy="stx-usdcx-curve" profile="stx" env_file="<checkout>/.env.stx" signer="unset"
+[23:10:42.324] INFO: [index] BFF reachable url="https://bff.bitflowapis.finance/api"
+[23:10:42.884] INFO: [mm] tick_start id=1 mode="dry_run" pool="SM1FKXGNZJWSTWDWXQZJNF7B5TV5ZB235JTCXYXKD.dlmm-pool-stx-usdcx-v-1-bps-10"
+[23:10:43.265] INFO: [mm] active_bin id=389 bin_step=10 usdcx-token=2805.025876 stx=88.682477 active_bin_price=0.245764
+[23:10:43.267] INFO: [plan] step 1/1 add_shaped_liquidity offsets=[-13,-12,-11,-10,-9,-8,-7,-6,-5,-4,-3,-2,-1,0,1,2,3,4,5,6,7,8,9,10,11,12,13] size_fraction=0.35 bid_fraction=1.5 estimated=true -- deploy 27-bin curve (half_width=13 decay=0.6 size=0.35 bid_frac=1.50) centered on active bin 389
+[23:10:43.267] INFO: [mm] dry_run: plan logged, no transactions sent
+[23:10:43.267] INFO: [mm] tick_end id=1 decision="rebalance" duration="0.38s"
+
+Automated checks on Windows. The same three cases run against each checkout.
+
+2026-12-03T23:13:46.290+00:00 | onboarding-compare-HEAD | elapsed 4.297s | exit 1
+ FAIL  test/onboardingComparison.test.ts > a wallet with no position yet > uses the inventory when the diagnostic reread after a 503 recovers
+ FAIL  test/onboardingComparison.test.ts > a wallet with no position yet > checks tip freshness on a recovered inventory response
+ FAIL  test/onboardingComparison.test.ts > a wallet with no position yet > reports the new HTTP status when the inventory reread is rate limited
+ Test Files  1 failed (1)
+      Tests  3 failed | 24 skipped (27)
+
+2026-12-03T23:13:51.327+00:00 | onboarding-compare-47 | elapsed 6.443s | exit 1
+ FAIL  test/onboardingComparison.test.ts > a wallet with no position yet > uses the inventory when the diagnostic reread after a 503 recovers
+ FAIL  test/onboardingComparison.test.ts > a wallet with no position yet > checks tip freshness on a recovered inventory response
+ FAIL  test/onboardingComparison.test.ts > a wallet with no position yet > reports the new HTTP status when the inventory reread is rate limited
+ Test Files  1 failed (1)
+      Tests  3 failed | 24 skipped (27)
+
+2026-12-03T23:13:59.015+00:00 | onboarding-compare-84 | elapsed 3.924s | exit 1
+ FAIL  test/onboardingComparison.test.ts > a wallet with no position yet > uses the inventory when the diagnostic reread after a 503 recovers
+ FAIL  test/onboardingComparison.test.ts > a wallet with no position yet > checks tip freshness on a recovered inventory response
+ FAIL  test/onboardingComparison.test.ts > a wallet with no position yet > reports the new HTTP status when the inventory reread is rate limited
+ Test Files  1 failed (1)
+      Tests  3 failed | 24 skipped (27)
+
+2026-12-03T23:13:45+00:00 | recovery-green | elapsed 4.02s | exit 0
+ Test Files  1 passed (1)
+      Tests  27 passed (27)
+
+2026-12-03T23:01:41+00:00 | baseline-tests | elapsed 10.30s | exit 1
+ Test Files  1 failed | 17 passed (18)
+      Tests  2 failed | 228 passed (230)
+ FAIL  test/console.test.ts > local console > keeps env files private to this user
+ FAIL  test/console.test.ts > local console > keeps the app phrase readable only by the user, and never overwrites one it cannot read
+
+2026-12-03T23:13:50+00:00 | onboarding-full | elapsed 18.47s | exit 1
+ Test Files  1 failed | 17 passed (18)
+      Tests  2 failed | 231 passed (233)
+ FAIL  test/console.test.ts > local console > keeps env files private to this user
+ FAIL  test/console.test.ts > local console > keeps the app phrase readable only by the user, and never overwrites one it cannot read
+
+2026-12-03T23:12:09+00:00 | onboarding-tsc | elapsed 9.77s | exit 0
+> tsc --noEmit
+
+2026-12-03T23:12:09+00:00 | onboarding-build | elapsed 11.23s | exit 0
+> tsc

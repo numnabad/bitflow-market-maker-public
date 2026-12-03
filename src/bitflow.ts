@@ -323,6 +323,10 @@ const readCurrentBins = async (url: string, address: string): Promise<CurrentBin
     // wallet the engine has never seen in this pool. fetchJson drops the body,
     // so read the code once more before deciding.
     const res = await fetch(url, { headers: CONFIG.BFF_API_KEY ? { 'X-API-Key': CONFIG.BFF_API_KEY } : {} });
+    // The second request can recover. Its inventory still goes through the
+    // same completeness and tip checks as a successful first request.
+    if (res.ok) return (await res.json()) as CurrentBinsResponse;
+    if (res.status !== 503) throw new Error(`${res.status} ${res.statusText} (${url})`);
     const body = (await res.json().catch(() => ({}))) as CurrentBinsResponse;
     if (body.errorCode === 'NODE_POSITION_NOT_REGISTERED' && (await walletNeverAddedLiquidity(address))) return null;
     throw new Error(`${(err as Error).message} code="${body.errorCode || ''}"`);
